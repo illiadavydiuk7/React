@@ -1,15 +1,24 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { useRevalidator } from 'react-router'
 import { setTab, tabs, useTab } from '../shared/api/tabs.js'
 import './ApiTabs.css'
 
-// Панель вкладок над сторінкою: fetch, Axios, TanStack Query. Вкладка
-// керує панеллю ApiTabPanel, у якій лежить сторінка. Як у шаблоні Tabs з
-// WAI-ARIA (ЛР-8): клавіша Tab переходить лише на обрану вкладку, а
-// стрілки, Home і End обирають сусідню, першу й останню. У кінотеатрі й у
-// блозі з §4.3 панель та сама.
+// Панель вкладок над сторінкою: fetch, Axios, TanStack Query і React Router.
+// Вкладка керує панеллю ApiTabPanel, у якій лежить сторінка. Як у шаблоні
+// Tabs з WAI-ARIA (ЛР-8): клавіша Tab переходить лише на обрану вкладку, а
+// стрілки, Home і End обирають сусідню, першу й останню.
 export default function ApiTabs() {
   const current = useTab()
   const buttons = useRef([])
+  const previousTab = useRef(current)
+  const { revalidate } = useRevalidator()
+
+  useEffect(() => {
+    if (current === 'router' && previousTab.current !== 'router') {
+      revalidate()
+    }
+    previousTab.current = current
+  }, [current, revalidate])
 
   function choose(index) {
     setTab(tabs[index].id)

@@ -1,4 +1,5 @@
 import * as effectHooks from './effectHooks.js'
+import * as loaderHooks from './loaderHooks.js'
 import * as queryHooks from './queryHooks.js'
 import { useTab } from './tabs.js'
 
@@ -9,8 +10,9 @@ import { useTab } from './tabs.js'
 //
 // Вкладки fetch і Axios мають спільні хуки на useEffect (effectHooks.js),
 // які надсилають запити через клієнт вкладки (client.js). Вкладка TanStack
-// Query має хуки на useQuery і useMutation (queryHooks.js). Хуки всіх
-// вкладок мають ті самі назви й повертають те саме:
+// Query має хуки на useQuery і useMutation (queryHooks.js), а React Router
+// читає дані маршрутних loader-ів у loaderHooks.js. Хуки всіх вкладок мають
+// ті самі назви й повертають те саме:
 //
 // - useMovies(), useMovie(movieId), useMovieSessions(movieId),
 //   useDaySessions(day), useTickets() повертають
@@ -29,6 +31,7 @@ const hooksByTab = {
   fetch: effectHooks,
   axios: effectHooks,
   query: queryHooks,
+  router: loaderHooks,
 }
 
 export function useApi() {

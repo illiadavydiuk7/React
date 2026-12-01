@@ -9,6 +9,7 @@ export const tabs = [
   { id: 'fetch', label: 'fetch' },
   { id: 'axios', label: 'Axios' },
   { id: 'query', label: 'TanStack Query' },
+  { id: 'router', label: 'React Router' },
 ]
 
 const KEY = 'api-tab'
