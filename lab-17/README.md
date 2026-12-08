@@ -1,7 +1,7 @@
 # ЛР-17. Тестування React-компонентів і TypeScript
 
 Стартовий проєкт лабораторної роботи № 17 курсу «Розробка вебзастосунків на
-React»: застосунок «Бібліотека» на JavaScript.
+React»: застосунок «Бібліотека» на TypeScript.
 Інструкція: https://denysmatsevych.github.io/web-development-2026/react/labs/lab-17/
 
 Каталог з дванадцяти книжок приходить з навчального сервера. Над ним — пошук
@@ -30,10 +30,10 @@ Worker (MSW) у браузері: вона реєструє Service Worker — �
 
 ## Що вже є
 
-- `src/` — застосунок: `App.jsx`, `api/books.js` (запити), `hooks/useBooks.js`
-  (стан запиту каталогу), `filterBooks.js` (пошук і жанр), `genres.js`
-  (назви жанрів) і `components/` (`BookFilters`, `BookList`, `BookCard`,
-  `SuggestionForm`);
+- `src/` — застосунок: `App.tsx`, `api/books.ts` (запити й перевірка даних),
+  `types.ts`, `hooks/useBooks.ts` (стан запиту каталогу),
+  `filterBooks.ts` (пошук і жанр), `genres.ts` (назви жанрів) і `components/`
+  (`BookFilters`, `BookList`, `BookCard`, `SuggestionForm`);
 - `server/` — навчальний сервер;
 - `example/StarRating.jsx` — компонент прикладу з §4.3;
 - `tests/` — підготовка тестів (`setup.ts`, `server.ts`), перевірка axe
