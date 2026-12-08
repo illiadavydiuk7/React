@@ -38,8 +38,10 @@ describe('App', () => {
     expect(
       screen.getByRole('article', { name: 'Коротка історія часу' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('article', { name: 'Егоїстичний ген' }))
-    expect(screen.getByRole('article', { name: 'Космос' }))
+    expect(
+      screen.getByRole('article', { name: 'Егоїстичний ген' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('article', { name: 'Космос' })).toBeInTheDocument()
   })
 
   it('updates the favorite count when a book is added to favorites', async () => {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { filterBooks } from './filterBooks'
+import type { Book } from './types'
 
-const books = [
+const books: Book[] = [
   {
     id: 'shadows',
     title: 'Тіні забутих предків',
